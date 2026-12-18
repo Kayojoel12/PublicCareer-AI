@@ -48,7 +48,7 @@ Le projet est en cours de réalisation.
 | --- | --- |
 | Collecte des liens et extraction des informations | Terminée |
 | Vérification des données brutes | Terminée |
-| Intégration de la documentation et soumission sur GitHub | À finaliser |
+| Intégration de la documentation et soumission sur GitHub | Terminé |
 | Nettoyage, prétraitement et analyse exploratoire | Étape suivante |
 | Modélisation, classification et recommandation | À réaliser |
 | Évaluation et intégration des résultats | À réaliser |
