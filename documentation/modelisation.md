@@ -162,8 +162,10 @@ confiance si elle est prédite) et un avertissement si la pertinence est faible.
 - **Explorer les concours** : tableau des fiches filtrées avec lien officiel.
 - **Statistiques** : chiffres et graphiques (Matplotlib) calculés sur les fiches filtrées.
 - **Modèle** : métriques, matrice de confusion, comparaison Chi²/SVD et avertissement.
-- **Filtres** : statut (par défaut « Annonce »), type d'administration, famille,
-  masquer les dates dépassées.
+- **Filtres** : statut (par défaut « Annonce »), type d'administration, famille
+  (un filtre vide = toutes les valeurs), masquer les dates dépassées.
+- **Mobile** : la barre latérale défile au doigt (CSS `100dvh`, `touch-action: pan-y`) et les
+  filtres vides par défaut évitent de longues listes qui bloquaient le défilement.
 
 ## 10. Tests (19 tests, tous réussis)
 

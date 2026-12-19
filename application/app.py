@@ -27,6 +27,20 @@ from programmes.modelisation.recommandation import (NIVEAUX_DIPLOME, Profil,  # 
 
 st.set_page_config(page_title="PublicCareer AI", page_icon="🎓", layout="wide")
 
+# Mobile : la barre latérale doit défiler au doigt et tenir dans l'écran visible
+# (100dvh au lieu de 100vh, qui dépasse sous la barre d'adresse des navigateurs mobiles).
+CSS_MOBILE = """
+<style>
+section[data-testid="stSidebar"] { height: 100dvh; max-height: 100dvh; }
+section[data-testid="stSidebar"] [data-testid="stSidebarContent"] {
+    height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch;
+    touch-action: pan-y; overscroll-behavior: contain;
+}
+section[data-testid="stSidebar"] [data-baseweb="select"] > div { max-height: none; overflow: visible; }
+section[data-testid="stSidebar"] [data-testid="stSidebarUserContent"] { padding-bottom: 6rem; }
+</style>
+"""
+
 AVERTISSEMENT = ("La pertinence affichée ne vaut pas confirmation d'admissibilité. "
                  "Vérifiez toujours les conditions dans l'annonce officielle.")
 
@@ -104,6 +118,7 @@ except (FileNotFoundError, ValueError) as erreur:
 paquet = modele()
 reference = pd.Timestamp.now()
 
+st.markdown(CSS_MOBILE, unsafe_allow_html=True)
 st.title("🎓 PublicCareer AI")
 st.write("Assistant de recherche et de recommandation des concours publics au Maroc.")
 st.info(AVERTISSEMENT)
@@ -126,15 +141,17 @@ with st.sidebar:
     statuts = sorted(df["statut"].dropna().unique())
     choix_statuts = st.multiselect("Statut de la fiche", statuts,
                                    default=["Annonce"] if "Annonce" in statuts else statuts)
+    # Vide = tous : évite de longues listes de pastilles qui bloquent le défilement sur mobile.
     types = sorted(df["type_administration"].dropna().unique())
-    choix_types = st.multiselect("Type d'administration", types, default=types)
+    choix_types = st.multiselect("Type d'administration", types, placeholder="Tous")
     familles = sorted(df["famille_libelle"].unique())
-    choix_familles = st.multiselect("Famille professionnelle", familles, default=familles)
+    choix_familles = st.multiselect("Famille professionnelle", familles, placeholder="Toutes")
     masquer_expires = st.checkbox("Masquer les dates limites dépassées", value=False)
     st.caption(f"Données : `{chemin.relative_to(config.RACINE)}` – {len(df)} fiches chargées.")
 
-filtre = (df["statut"].isin(choix_statuts) & df["type_administration"].isin(choix_types)
-          & df["famille_libelle"].isin(choix_familles))
+filtre = (df["statut"].isin(choix_statuts or statuts)
+          & df["type_administration"].isin(choix_types or types)
+          & df["famille_libelle"].isin(choix_familles or familles))
 vue = df[filtre].copy()
 vue["date_depassee"] = vue["date_limite_dt"].notna() & (vue["date_limite_dt"] < reference)
 if masquer_expires:
@@ -178,7 +195,7 @@ with onglet_liste:
         "intitule": "Intitulé", "administration": "Administration", "specialite": "Spécialité",
         "famille_libelle": "Famille", "nb_postes": "Postes", "date_limite": "Date limite",
         "date_depassee": "Expiré", "statut": "Statut", "url": "Lien officiel"})
-    st.dataframe(tableau, hide_index=True, use_container_width=True,
+    st.dataframe(tableau, hide_index=True, width="stretch",
                  column_config={"Lien officiel": st.column_config.LinkColumn(display_text="Ouvrir")})
 
 # --- Statistiques -----------------------------------------------------------------
@@ -228,4 +245,4 @@ with onglet_modele:
         comparaison = config.DOSSIER_RAPPORTS / "comparaison_transformations.csv"
         if comparaison.exists():
             st.subheader("Comparaison Chi² / TruncatedSVD (validation croisée sur le train)")
-            st.dataframe(pd.read_csv(comparaison), hide_index=True, use_container_width=True)
+            st.dataframe(pd.read_csv(comparaison), hide_index=True, width="stretch")
