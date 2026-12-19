@@ -1,6 +1,6 @@
 # Modélisation, classification, recommandation et application
 
-Partie réalisée par **Joël Saa Kayo** (plan de répartition, §4.3).
+Partie réalisée par **Joël Kayo Saa** (plan de répartition, §4.3).
 Le code a été écrit avec l'aide d'une IA (Claude, Anthropic), puis relu, exécuté et testé.
 
 ## 1. Rôle dans le projet

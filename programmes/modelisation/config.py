@@ -1,4 +1,4 @@
-"""Chemins et paramètres partagés de la partie modélisation (Joël Saa Kayo).
+"""Chemins et paramètres partagés de la partie modélisation (Joël Kayo Saa).
 
 Code écrit avec l'aide d'une IA (Claude, Anthropic), relu et testé par l'équipe.
 """

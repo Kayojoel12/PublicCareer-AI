@@ -1,4 +1,4 @@
-"""PublicCareer AI – tableau de bord Streamlit (partie de Joël Saa Kayo).
+"""PublicCareer AI – tableau de bord Streamlit (partie de Joël Kayo Saa).
 
 Lancement depuis la racine du dépôt :
     streamlit run application/app.py

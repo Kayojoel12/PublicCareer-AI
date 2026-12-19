@@ -21,7 +21,7 @@ Le projet est réalisé par une équipe de trois membres.
 | --- | --- |
 | Yassine Laariche | Collecte des liens, extraction des informations, vérification des données et documentation de la collecte. |
 | Oussama Elbai | Nettoyage, prétraitement et analyse exploratoire des données. |
-| Joël Saa Kayo | Modélisation, classification des concours, recommandation et évaluation. |
+| Joël Kayo Saa | Modélisation, classification des concours, recommandation et évaluation. |
 
 ## Technologies
 
