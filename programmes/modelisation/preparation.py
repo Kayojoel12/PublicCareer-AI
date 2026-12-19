@@ -3,8 +3,6 @@
 Ce module ne remplace pas le nettoyage de la phase EDA : il ne modifie aucun
 fichier, n'invente aucune valeur et se limite à ce dont le modèle et
 l'application ont besoin (texte d'entrée, dates lisibles, échelle).
-
-Code écrit avec l'aide d'une IA (Claude, Anthropic), relu et testé par l'équipe.
 """
 from __future__ import annotations
 

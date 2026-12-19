@@ -165,7 +165,7 @@ Exécution depuis la racine du dépôt :
 | `recommandation.py` | Score de pertinence d'un concours pour un profil (diplôme, spécialité, ville facultative). |
 | `application/app.py` | Tableau de bord Streamlit : profil, filtres, 10 recommandations, liens officiels, statistiques, métriques. |
 
-Le jeu nettoyé `donnees/nettoyees/concours_nettoyes.csv` est utilisé automatiquement dès qu'il existe ; sinon, le jeu brut est lu sans modification. Le code de cette partie a été écrit avec l'aide d'une IA (Claude, Anthropic), puis relu et testé.
+Le jeu nettoyé `donnees/nettoyees/concours_nettoyes.csv` est utilisé automatiquement dès qu'il existe ; sinon, le jeu brut est lu sans modification.
 
 ## Documentation
 

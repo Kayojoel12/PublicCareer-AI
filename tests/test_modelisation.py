@@ -1,6 +1,5 @@
 """Tests de la partie modélisation et recommandation (recette du cahier des charges §10).
 
-Code écrit avec l'aide d'une IA (Claude, Anthropic), relu et testé par l'équipe.
 Lancement : python -m pytest
 """
 from __future__ import annotations

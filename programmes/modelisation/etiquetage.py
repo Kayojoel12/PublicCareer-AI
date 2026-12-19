@@ -11,7 +11,6 @@ elle est prioritaire sur la règle. Les fiches qu'aucune règle ne couvre resten
 `non_determine` : elles ne servent pas à l'entraînement, et c'est le modèle qui
 leur attribue ensuite une famille.
 
-Code écrit avec l'aide d'une IA (Claude, Anthropic), relu et testé par l'équipe.
 Usage : python -m programmes.modelisation.etiquetage
 """
 from __future__ import annotations

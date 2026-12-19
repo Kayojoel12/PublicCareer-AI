@@ -12,7 +12,6 @@ Protocole (cahier des charges §5.4 à §5.6) :
   6. la meilleure configuration (Macro-F1 en validation croisée) est évaluée UNE
      fois sur le jeu de test : Accuracy, Precision, Recall, F1, Macro-F1, matrice de confusion.
 
-Code écrit avec l'aide d'une IA (Claude, Anthropic), relu et testé par l'équipe.
 Usage : python -m programmes.modelisation.entrainement
 """
 from __future__ import annotations

@@ -2,8 +2,6 @@
 
 Lancement depuis la racine du dépôt :
     streamlit run application/app.py
-
-Code écrit avec l'aide d'une IA (Claude, Anthropic), relu et testé par l'équipe.
 """
 from __future__ import annotations
 

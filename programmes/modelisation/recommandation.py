@@ -11,8 +11,6 @@ Score de pertinence (entre 0 et 1), pondérations consignées ci-dessous :
 
 La pertinence ne vaut jamais confirmation d'admissibilité : l'utilisateur doit
 vérifier les conditions dans l'annonce officielle.
-
-Code écrit avec l'aide d'une IA (Claude, Anthropic), relu et testé par l'équipe.
 """
 from __future__ import annotations
 

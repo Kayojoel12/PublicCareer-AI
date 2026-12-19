@@ -1,6 +1,4 @@
 """Chemins et paramètres partagés de la partie modélisation (Joël Kayo Saa).
-
-Code écrit avec l'aide d'une IA (Claude, Anthropic), relu et testé par l'équipe.
 """
 from __future__ import annotations
 
