@@ -158,8 +158,10 @@ confiance si elle est prédite) et un avertissement si la pertinence est faible.
 
 ## 9. Application Streamlit
 
-- **Recommandations** : formulaire de profil validé, top 10 trié.
-- **Explorer les concours** : tableau des fiches filtrées avec lien officiel.
+- **Navigation** : barre fixée en bas de l'écran, avec icône et libellé (Accueil, Concours,
+  Statistiques, Modèle), aux couleurs du thème clair ou sombre.
+- **Accueil (recommandations)** : formulaire de profil validé, top 10 trié.
+- **Concours** : tableau des fiches filtrées avec lien officiel.
 - **Statistiques** : chiffres et graphiques (Matplotlib) calculés sur les fiches filtrées.
 - **Modèle** : métriques, matrice de confusion, comparaison Chi²/SVD et avertissement.
 - **Filtres** : statut (par défaut « Annonce »), type d'administration, famille

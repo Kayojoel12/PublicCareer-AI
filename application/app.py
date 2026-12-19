@@ -38,6 +38,31 @@ section[data-testid="stSidebar"] [data-testid="stSidebarContent"] {
 }
 section[data-testid="stSidebar"] [data-baseweb="select"] > div { max-height: none; overflow: visible; }
 section[data-testid="stSidebar"] [data-testid="stSidebarUserContent"] { padding-bottom: 6rem; }
+
+/* Barre de navigation fixée en bas de l'écran (icône au-dessus du libellé). */
+.st-key-barre_nav {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 100;
+    padding: 2px 0 env(safe-area-inset-bottom);
+    background: var(--nav-fond); border-top: 1px solid var(--nav-bord);
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.12);
+}
+.st-key-barre_nav [data-testid="stElementContainer"],
+.st-key-barre_nav [data-testid="stButtonGroup"] { width: 100% !important; max-width: 640px; margin: 0 auto; }
+.st-key-barre_nav [role="radiogroup"] { display: flex; width: 100% !important; max-width: none !important; gap: 0; flex-wrap: nowrap; }
+.st-key-barre_nav button {
+    flex: 1 1 0; min-width: 0; min-height: 58px; padding: 4px 2px;
+    border: none !important; border-radius: 0 !important; box-shadow: none !important;
+    background: transparent !important; color: var(--nav-texte) !important;
+}
+.st-key-barre_nav button > div > span {
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+}
+.st-key-barre_nav button p { font-size: 0.72rem; margin: 0; white-space: nowrap; }
+.st-key-barre_nav button [data-testid="stIconMaterial"] { font-size: 1.6rem; }
+.st-key-barre_nav button[data-selected="true"] { color: var(--nav-actif) !important; }
+.st-key-barre_nav button[data-selected="true"] p { font-weight: 700; }
+/* Le contenu ne doit pas passer sous la barre. */
+[data-testid="stMainBlockContainer"] { padding-bottom: 6rem; }
 </style>
 """
 
@@ -118,6 +143,13 @@ except (FileNotFoundError, ValueError) as erreur:
 paquet = modele()
 reference = pd.Timestamp.now()
 
+sombre = st.context.theme.type == "dark"
+st.markdown(f"""<style>:root {{
+    --nav-fond: {"#1f1d2b" if sombre else "#ffffff"};
+    --nav-bord: {"#34314a" if sombre else "#e4e1f0"};
+    --nav-texte: {"#a9a6bd" if sombre else "#6b6880"};
+    --nav-actif: {"#a99bff" if sombre else "#3d2c9e"};
+}}</style>""", unsafe_allow_html=True)
 st.markdown(CSS_MOBILE, unsafe_allow_html=True)
 st.title("🎓 PublicCareer AI")
 st.write("Assistant de recherche et de recommandation des concours publics au Maroc.")
@@ -157,11 +189,17 @@ vue["date_depassee"] = vue["date_limite_dt"].notna() & (vue["date_limite_dt"] < 
 if masquer_expires:
     vue = vue[~vue["date_depassee"]]
 
-onglet_reco, onglet_liste, onglet_stats, onglet_modele = st.tabs(
-    ["Recommandations", "Explorer les concours", "Statistiques", "Modèle"])
+# --- Barre de navigation (en bas de l'écran) -----------------------------------------
+PAGES = {"Accueil": ":material/home:", "Concours": ":material/list_alt:",
+         "Statistiques": ":material/bar_chart:", "Modèle": ":material/insights:"}
+with st.container(key="barre_nav"):
+    page = st.segmented_control("Navigation", list(PAGES), default="Accueil",
+                                format_func=lambda nom: f"{PAGES[nom]} {nom}",
+                                label_visibility="collapsed", key="page")
+page = page or "Accueil"  # un second clic désélectionne : on reste sur l'accueil
 
 # --- Recommandations -------------------------------------------------------------
-with onglet_reco:
+if page == "Accueil":
     profil = st.session_state.get("profil_saisi")
     if profil is None:
         st.write("Renseignez votre **diplôme** et votre **spécialité** dans la barre latérale, "
@@ -188,7 +226,7 @@ with onglet_reco:
             st.json({k: round(v, 2) for k, v in infos["poids"].items()})
 
 # --- Liste filtrée ----------------------------------------------------------------
-with onglet_liste:
+elif page == "Concours":
     st.write(f"{len(vue)} fiches correspondent aux filtres.")
     tableau = vue[["intitule", "administration", "specialite", "famille_libelle", "nb_postes",
                    "date_limite", "date_depassee", "statut", "url"]].rename(columns={
@@ -199,7 +237,7 @@ with onglet_liste:
                  column_config={"Lien officiel": st.column_config.LinkColumn(display_text="Ouvrir")})
 
 # --- Statistiques -----------------------------------------------------------------
-with onglet_stats:
+elif page == "Statistiques":
     st.caption("Statistiques calculées sur les fiches filtrées réellement chargées.")
     c1, c2, c3, c4 = st.columns(4)
     c1.metric("Fiches", len(vue))
@@ -220,7 +258,7 @@ with onglet_stats:
                                    "10 administrations les plus présentes"))
 
 # --- Modèle ----------------------------------------------------------------------
-with onglet_modele:
+elif page == "Modèle":
     fichier = config.DOSSIER_RAPPORTS / "metriques_test.json"
     if not fichier.exists():
         st.warning("Le modèle n'a pas encore été évalué.")
