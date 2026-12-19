@@ -1,0 +1,12 @@
+                        precision    recall  f1-score   support
+
+administration_gestion      0.877     0.914     0.895        70
+enseignement_recherche      0.976     1.000     0.988        41
+          informatique      0.964     0.898     0.930        59
+  ingenierie_technique      0.932     0.923     0.928       104
+      justice_securite      1.000     1.000     1.000        10
+                 sante      0.971     1.000     0.985        33
+
+              accuracy                          0.937       317
+             macro avg      0.953     0.956     0.954       317
+          weighted avg      0.938     0.937     0.937       317

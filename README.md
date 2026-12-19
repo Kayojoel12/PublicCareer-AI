@@ -33,8 +33,11 @@ Le projet est réalisé par une équipe de trois membres.
 | Pandas | Manipulation, vérification et préparation des données. |
 | CSV | Stockage et échange des données. |
 | Git et GitHub | Gestion des versions et collaboration. |
-
-Les bibliothèques de visualisation et de machine learning seront précisées selon les choix retenus pour les phases suivantes du projet.
+| scikit-learn | TF-IDF, Chi², TruncatedSVD, classificateurs et métriques. |
+| NumPy | Calculs numériques. |
+| Matplotlib | Graphiques et matrice de confusion. |
+| Streamlit | Tableau de bord et recommandations. |
+| pytest | Tests automatiques. |
 
 ## Durée
 
@@ -50,8 +53,8 @@ Le projet est en cours de réalisation.
 | Vérification des données brutes | Terminée |
 | Intégration de la documentation et soumission sur GitHub | Terminé |
 | Nettoyage, prétraitement et analyse exploratoire | Étape suivante |
-| Modélisation, classification et recommandation | À réaliser |
-| Évaluation et intégration des résultats | À réaliser |
+| Modélisation, classification et recommandation | Première version réalisée (familles provisoires à valider) |
+| Évaluation et intégration des résultats | Application Streamlit fonctionnelle ; métriques à recalculer sur le jeu nettoyé |
 
 ## Sources de données
 
@@ -138,10 +141,37 @@ python programmes/collecte/verifier_donnees.py
 
 En cas d'interruption d'une collecte, conserver les CSV et relancer le programme concerné pour reprendre le travail sans réenregistrer les URL déjà traitées.
 
+## Modélisation et application
+
+Installation complète des dépendances :
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+Exécution depuis la racine du dépôt :
+
+```powershell
+.\.venv\Scripts\python.exe -m programmes.modelisation.etiquetage
+.\.venv\Scripts\python.exe -m programmes.modelisation.entrainement
+.\.venv\Scripts\python.exe -m streamlit run application/app.py
+.\.venv\Scripts\python.exe -m pytest
+```
+
+| Programme | Rôle |
+| --- | --- |
+| `etiquetage.py` | Proposer une famille professionnelle par fiche (provisoire, à valider dans `donnees/annotation/familles_proposees.csv`). |
+| `entrainement.py` | TF-IDF, encodage, séparation train/test, comparaison Chi² / TruncatedSVD, évaluation et sauvegarde du modèle. |
+| `recommandation.py` | Score de pertinence d'un concours pour un profil (diplôme, spécialité, ville facultative). |
+| `application/app.py` | Tableau de bord Streamlit : profil, filtres, 10 recommandations, liens officiels, statistiques, métriques. |
+
+Le jeu nettoyé `donnees/nettoyees/concours_nettoyes.csv` est utilisé automatiquement dès qu'il existe ; sinon, le jeu brut est lu sans modification. Le code de cette partie a été écrit avec l'aide d'une IA (Claude, Anthropic), puis relu et testé.
+
 ## Documentation
 
 - [Méthodologie de collecte](documentation/collecte_donnees.md)
 - [Dictionnaire des données](documentation/dictionnaire_donnees.md)
+- [Modélisation, recommandation et application](documentation/modelisation.md)
 
 ## Limites et suite du projet
 

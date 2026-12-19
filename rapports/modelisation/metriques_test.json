@@ -1,0 +1,111 @@
+{
+  "metriques": {
+    "accuracy": 0.9369085173501577,
+    "precision_ponderee": 0.9375699324659652,
+    "recall_pondere": 0.9369085173501577,
+    "f1_pondere": 0.9368903680726954,
+    "macro_f1": 0.9542486870811748,
+    "par_classe": {
+      "administration_gestion": {
+        "precision": 0.8767123287671232,
+        "recall": 0.9142857142857143,
+        "f1-score": 0.8951048951048951,
+        "support": 70.0
+      },
+      "enseignement_recherche": {
+        "precision": 0.9761904761904762,
+        "recall": 1.0,
+        "f1-score": 0.9879518072289156,
+        "support": 41.0
+      },
+      "informatique": {
+        "precision": 0.9636363636363636,
+        "recall": 0.8983050847457628,
+        "f1-score": 0.9298245614035088,
+        "support": 59.0
+      },
+      "ingenierie_technique": {
+        "precision": 0.9320388349514563,
+        "recall": 0.9230769230769231,
+        "f1-score": 0.927536231884058,
+        "support": 104.0
+      },
+      "justice_securite": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 10.0
+      },
+      "sante": {
+        "precision": 0.9705882352941176,
+        "recall": 1.0,
+        "f1-score": 0.9850746268656716,
+        "support": 33.0
+      },
+      "accuracy": 0.9369085173501577,
+      "macro avg": {
+        "precision": 0.953194373139923,
+        "recall": 0.9559446203514,
+        "f1-score": 0.9542486870811748,
+        "support": 317.0
+      },
+      "weighted avg": {
+        "precision": 0.9375699324659652,
+        "recall": 0.9369085173501577,
+        "f1-score": 0.9368903680726954,
+        "support": 317.0
+      }
+    }
+  },
+  "parametres": {
+    "date_entrainement_utc": "2026-12-19T15:16:36.110867+00:00",
+    "fichier_donnees": "donnees\\brutes\\concours_bruts.csv",
+    "versions": {
+      "python_sklearn": "1.10.0",
+      "pandas": "3.1.2",
+      "numpy": "2.5.5"
+    },
+    "graine": 42,
+    "taille_test": 0.2,
+    "nb_plis_validation": 5,
+    "nb_fiches_etiquetees": 1585,
+    "nb_doublons_texte_retires": 173,
+    "nb_train": 1268,
+    "nb_test": 317,
+    "repartition_classes_train": {
+      "ingenierie_technique": 414,
+      "administration_gestion": 282,
+      "informatique": 237,
+      "enseignement_recherche": 164,
+      "sante": 133,
+      "justice_securite": 38
+    },
+    "repartition_classes_test": {
+      "ingenierie_technique": 104,
+      "administration_gestion": 70,
+      "informatique": 59,
+      "enseignement_recherche": 41,
+      "sante": 33,
+      "justice_securite": 10
+    },
+    "origine_etiquettes": {
+      "specialite": 955,
+      "grade_determinant": 411,
+      "grade_generique": 134,
+      "intitule_poste": 85
+    },
+    "configuration_retenue": {
+      "reduction": "chi2_k1000",
+      "classifieur": "svm_lineaire"
+    },
+    "tfidf": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 2,
+      "sublinear_tf": true
+    },
+    "desequilibre": "class_weight='balanced' (poids calculés sur le train)"
+  }
+}

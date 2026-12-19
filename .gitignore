@@ -31,3 +31,6 @@ __pycache__/
 # Fichiers système
 .DS_Store
 Thumbs.db
+
+# Streamlit (secrets locaux)
+.streamlit/secrets.toml

@@ -1,0 +1,12 @@
+# Dépendances du projet PublicCareer AI (versions testées sous Python 3.12)
+# Collecte (Yassine)
+requests
+beautifulsoup4
+# Données, modélisation et application (Joël)
+pandas==3.1.2
+numpy==2.5.5
+scikit-learn==1.10.0
+matplotlib==3.11.2
+streamlit==1.68.0
+joblib==1.6.0
+pytest==9.2.0
